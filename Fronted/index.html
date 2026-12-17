@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מכונת יצירת תמונות Cover לפודקאסטים AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎙️ יוצר תמונות Cover לפודקאסטים ב-AI</h1>
+        <p>העלה קובץ אודיו וקבל תמונות Cover מקצועיות המותאמות לתוכן באמצעות Gemini 3.</p>
+
+        <div id="steps-container">
+            <div id="step-1" class="step active">
+                <h2>1. העלאת קובץ אודיו</h2>
+                <form id="upload-form" enctype="multipart/form-data">
+                    <input type="file" id="audio-file" name="audioFile" accept=".mp3,.wav,.m4a" required>
+                    <button type="submit" id="upload-btn">העלה ונתח</button>
+                </form>
+                <p id="upload-status" class="status-message"></p>
+                <div id="file-info" style="display: none;">
+                    <p>קובץ נבחר: <span id="file-name"></span></p>
+                </div>
+            </div>
+
+            <div id="step-2" class="step">
+                <h2>2. ניתוח תוכן הפודקאסט</h2>
+                
+                <button id="analyze-btn" disabled>לחץ לניתוח התוכן</button> 
+                
+                <div id="analysis-results" style="display: none;">
+                    <h3>📊 תוצאות הניתוח:</h3>
+                    <p><strong>נושא מרכזי:</strong> <span id="res-topic"></span></p>
+                    <p><strong>מצב רוח:</strong> <span id="res-mood"></span></p>
+                    <p><strong>ז'אנר:</strong> <span id="res-genre"></span></p>
+                    <p><strong>קהל יעד:</strong> <span id="res-audience"></span></p>
+                    <p><strong>מילות מפתח:</strong> <span id="res-keywords"></span></p>
+                    <button id="generate-btn">🎨 צור תמונות Cover</button>
+                </div>
+                <p id="analysis-status" class="status-message"></p>
+            </div>
+
+            <div id="step-3" class="step">
+                <h2>3. תמונות Cover שנוצרו</h2>
+                <div id="covers-grid" class="covers-grid">
+                    </div>
+                <p id="generation-status" class="status-message"></p>
+                <button id="download-all-btn" style="display: none;">⬇️ הורד את הכל (ZIP)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
